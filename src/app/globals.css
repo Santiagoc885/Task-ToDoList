@@ -1,11 +1,16 @@
 @import "tailwindcss";
 @import "../styles/components/card.css";
 @import "../styles/pages/home.css";
-
+@import "../styles/pages/admin.css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #eef2f7;
+  --foreground: #1e293b;
+  --surface: #ffffff;
+  --accent: #6366f1;
+  --accent-hover: #4f46e5;
+  --muted: #64748b;
+  --border: #e2e8f0;
 }
 
 @theme inline {
@@ -15,25 +20,34 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 
-
-.btn-back{
-  width: 200px;
-  padding: 5px 8px;
-  border-radius: 14px;
-  background-color: #e3961b;
+.btn-back {
+  padding: 8px 16px;
+  border-radius: 8px;
+  background-color: #f59e0b;
   color: white;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
   cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn-back:hover {
+  background-color: #d97706;
+}
+
+.btn-back-outline {
+  background-color: transparent;
+  color: var(--foreground);
+  border: 1.5px solid var(--border);
+}
+
+.btn-back-outline:hover {
+  background-color: #f8fafc;
 }

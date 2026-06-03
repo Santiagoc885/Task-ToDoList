@@ -1,84 +1,73 @@
-/* ============================================
-   Variables de color por estado
-   ============================================ */
 :root {
-  /* Pendiente — gris neutro */
-  --pending-bg: #f5f5f7;
-  --pending-border: #d1d1d6;
-  --pending-badge-bg: #e5e5ea;
-  --pending-badge-color: #6b6b7a;
+  --pending-bg: #f8fafc;
+  --pending-border: #e2e8f0;
+  --pending-badge-bg: #f1f5f9;
+  --pending-badge-color: #64748b;
 
-  /* En progreso — azul */
   --inprogress-bg: #eff6ff;
   --inprogress-border: #93c5fd;
   --inprogress-badge-bg: #dbeafe;
   --inprogress-badge-color: #1d4ed8;
 
-  /* Completado — verde */
   --done-bg: #f0fdf4;
   --done-border: #86efac;
   --done-badge-bg: #dcfce7;
   --done-badge-color: #15803d;
 }
 
-/* ============================================
-   Card base — estado por defecto: Pendiente
-   ============================================ */
 .card2 {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 16px 20px;
-  width: 340px;
-  border-radius: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
   background: var(--pending-bg);
   border: 1.5px solid var(--pending-border);
-  margin-bottom: 12px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
-  transition: box-shadow 0.2s ease, transform 0.15s ease;
+  transition: box-shadow 0.2s ease;
 }
 
 .card2:hover {
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
-  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
 }
 
-/* ============================================
-   Variante: En progreso (azul)
-   ============================================ */
 .card-ip {
   background: var(--inprogress-bg);
   border-color: var(--inprogress-border);
 }
 
-/* ============================================
-   Variante: Completado (verde)
-   ============================================ */
 .card-done {
   background: var(--done-bg);
   border-color: var(--done-border);
 }
 
-/* ============================================
-   Texto de la tarea
-   ============================================ */
+.card-done .card-description {
+  text-decoration: line-through;
+  color: #64748b;
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .card-description {
   font-size: 15px;
   font-weight: 500;
-  color: #1a1a2e;
+  color: #0f172a;
+  line-height: 1.4;
+  flex: 1;
+  word-break: break-word;
 }
 
-/* ============================================
-   Badge / etiqueta de estado
-   ============================================ */
 .card-state-badge {
-  display: inline-block;
-  width: fit-content;
-  padding: 3px 10px;
-  border-radius: 20px;
-  font-size: 11px;
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.4px;
   text-transform: uppercase;
   background: var(--pending-badge-bg);
   color: var(--pending-badge-color);
@@ -94,45 +83,37 @@
   color: var(--done-badge-color);
 }
 
-/* ============================================
-   Temporizador
-   ============================================ */
 .card-timer {
-  font-size: 13px;
-  color: #888;
+  font-size: 12px;
+  color: #64748b;
   font-variant-numeric: tabular-nums;
-  min-height: 20px;
+  min-height: 18px;
 }
 
-/* ============================================
-   Botones de acción dentro de la card
-   ============================================ */
 .card2 button {
   align-self: flex-start;
-  padding: 7px 16px;
+  padding: 7px 14px;
   font-size: 13px;
   font-weight: 500;
   border: none;
   border-radius: 8px;
   cursor: pointer;
-  transition: background 0.15s ease, transform 0.1s ease;
+  transition: background 0.15s ease, opacity 0.15s ease;
 }
 
-.card2 button:active {
-  transform: scale(0.97);
+.card2 button:hover {
+  opacity: 0.92;
 }
 
-/* Iniciar tarea — azul */
 .btn-start {
-  background: #3b82f6;
+  background: #6366f1;
   color: #fff;
 }
 
 .btn-start:hover {
-  background: #2563eb;
+  background: #4f46e5;
 }
 
-/* Finalizar tarea — ámbar */
 .btn-end {
   background: #f59e0b;
   color: #fff;
@@ -142,7 +123,6 @@
   background: #d97706;
 }
 
-/* Eliminar — rojo */
 .btn-delete {
   background: #ef4444;
   color: #fff;

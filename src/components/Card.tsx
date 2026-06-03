@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { useEffect, useState } from "react";
 
@@ -49,61 +49,42 @@ export const Card = ({
   const totalTimeFormated =
     totalTime && new Date(totalTime).toISOString().slice(11, 19);
 
-
-
-
-
-useEffect(()=>{
-
-  console.log("se ejecuto esta linea")
-
-},[state])
-
-
-
-
-
-
   return (
     <div
       className={`card2 ${state == "inProgress" ? "card-ip" : ""} ${state == "done" ? "card-done" : ""}`}
     >
-      <div className="card-description">{description}</div>
-      <div className="card-state-badge">{stateLabel[state]}</div>
+      <div className="card-top">
+        <div className="card-description">{description}</div>
+        <div className="card-state-badge">{stateLabel[state]}</div>
+      </div>
+
       <div className="card-timer">
-        {state == "pending" && "Tarea sin iniciar"}
-        {TimeInProgress && state == "inProgress" && `Tiempo: ${TimeInProgress}`}
-        {state == "done" && `Tiempo: ${totalTimeFormated}`}
+        {state == "pending" && "Sin empezar"}
+        {TimeInProgress && state == "inProgress" && `⏱ ${TimeInProgress}`}
+        {state == "done" && totalTimeFormated && `✓ Terminó en ${totalTimeFormated}`}
       </div>
 
       {state == "pending" && (
         <button
           className="btn-start"
-          onClick={() => {
-            handleStart(id);
-          }}
+          type="button"
+          onClick={() => handleStart(id)}
         >
-          Iniciar tarea
+          Iniciar
         </button>
       )}
 
       {state == "inProgress" && (
-        <button
-          className="btn-end"
-          onClick={() => {
-            handleEnd(id);
-          }}
-        >
-          Finalizar tarea
+        <button className="btn-end" type="button" onClick={() => handleEnd(id)}>
+          Finalizar
         </button>
       )}
 
       {state == "done" && (
         <button
           className="btn-delete"
-          onClick={() => {
-            handleDelete(id);
-          }}
+          type="button"
+          onClick={() => handleDelete(id)}
         >
           Eliminar
         </button>

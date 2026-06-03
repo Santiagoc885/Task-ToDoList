@@ -1,0 +1,48 @@
+.admin-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 16px;
+  background: linear-gradient(160deg, #eef2f7 0%, #e0e7ff 45%, #eef2f7 100%);
+}
+
+.admin-panel {
+  width: 100%;
+  max-width: 520px;
+  padding: 28px 24px;
+  background: var(--surface);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+}
+
+.admin-panel h1 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.admin-panel p {
+  margin: 0 0 20px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.admin-placeholder {
+  padding: 24px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+  background: #f8fafc;
+  border: 1.5px dashed var(--border);
+  border-radius: 12px;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}

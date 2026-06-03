@@ -1,73 +1,171 @@
-
-/* ============================================
-   Todo App — contenedor principal
-   ============================================ */
-.todo-app {
-  padding: 32px 20px;
+.page-wrap {
+  min-height: 100vh;
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 16px 60px;
+  background: linear-gradient(160deg, #eef2f7 0%, #e0e7ff 45%, #eef2f7 100%);
 }
 
-/* ============================================
-   Input + botón "Agregar"
-   ============================================ */
+.todo-app {
+  width: 100%;
+  max-width: 480px;
+  padding: 28px 24px 32px;
+  background: var(--surface);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+}
+
+.todo-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.todo-header h1 {
+  margin: 0 0 6px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.todo-header p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.todo-error {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.todo-stats {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.stat-pill {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.stat-pill--progress {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.stat-pill--done {
+  background: #dcfce7;
+  color: #15803d;
+}
+
 .todo-input {
   display: flex;
+  flex-direction: column;
   gap: 10px;
-  margin-bottom: 28px;
-  width: 340px;
+  margin-bottom: 20px;
+}
+
+.todo-input-row {
+  display: flex;
+  gap: 8px;
 }
 
 .todo-input input {
   flex: 1;
   padding: 10px 14px;
   font-size: 15px;
-  border: 1.5px solid #d1d1d6;
+  border: 1.5px solid var(--border);
   border-radius: 10px;
   outline: none;
-  background: #fafafa;
-  color: #1a1a2e;
+  background: #f8fafc;
+  color: #0f172a;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .todo-input input:focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
   background: #fff;
 }
 
 .todo-input input::placeholder {
-  color: #aaa;
+  color: #94a3b8;
+}
+
+.todo-actions {
+  display: flex;
+  gap: 8px;
 }
 
 .btn-add {
-  padding: 10px 18px;
+  flex: 1;
+  padding: 10px 16px;
   font-size: 14px;
-  font-weight: 500;
-  background: #3b82f6;
+  font-weight: 600;
+  background: var(--accent);
   color: #fff;
   border: none;
   border-radius: 10px;
   cursor: pointer;
-  white-space: nowrap;
-  transition: background 0.15s ease, transform 0.1s ease;
+  transition: background 0.15s ease;
 }
 
 .btn-add:hover {
-  background: #2563eb;
+  background: var(--accent-hover);
 }
 
-.btn-add:active {
-  transform: scale(0.97);
+.btn-secondary {
+  flex: 1;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  background: #fff;
+  color: #475569;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
 
-/* ============================================
-   Lista de tareas
-   ============================================ */
+.btn-secondary:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
 .todo-list {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  width: 100%;
+  gap: 10px;
+}
+
+.todo-empty {
+  text-align: center;
+  padding: 32px 16px;
+  border: 1.5px dashed var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.todo-empty span {
+  display: block;
+  font-size: 28px;
+  margin-bottom: 8px;
 }

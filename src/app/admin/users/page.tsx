@@ -1,30 +1,37 @@
-"use client"
+"use client";
 
 import { useRouter } from "next/navigation";
 
 const AdminUsers = () => {
+  const router = useRouter();
 
-    const router = useRouter();
+  const goBack = () => {
+    router.back();
+  };
 
-    const goBack = ()=>{
-        router.back()
-    }
-    const goHome = ()=>{
-        router.push("/")
-    }
+  const goHome = () => {
+    router.push("/");
+  };
 
   return (
-    <div>
-      <h1>Administración de ususarios</h1>
+    <div className="admin-wrap">
+      <div className="admin-panel">
+        <h1>Administración</h1>
+        <p>Gestión de usuarios (próximamente)</p>
 
-      <div>Aqui va la tabla</div>
+        <div className="admin-placeholder">Aquí irá la tabla de usuarios</div>
 
-        <button className="btn-back mr-2.5" onClick={goBack} > Atras </button>
-        <button className="btn-back" onClick={goHome}> I a home </button>
-
+        <div className="admin-actions">
+          <button className="btn-back btn-back-outline" type="button" onClick={goBack}>
+            Atrás
+          </button>
+          <button className="btn-back" type="button" onClick={goHome}>
+            Ir al inicio
+          </button>
+        </div>
+      </div>
     </div>
   );
 };
-
 
 export default AdminUsers;
